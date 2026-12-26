@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.gif binary
+/index.html linguist-generated=true

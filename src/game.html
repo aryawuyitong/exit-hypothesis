@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小小科学家 · Little Scientist</title>
+<style>
+/*STYLE*/
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><canvas width="36" height="36" data-art="logo"></canvas>
+      <div><h1>小小科学家</h1><span>LITTLE SCIENTIST</span></div>
+    </div>
+    <nav aria-label="游戏模式">
+      <button id="auto" aria-pressed="true"><i data-i="robot"></i>观察实验</button>
+      <button id="manual" aria-pressed="false"><i data-i="game"></i>我来挑战</button>
+    </nav>
+    <div class="tools">
+      <button id="sound" class="tool" aria-pressed="false" title="打开音效" aria-label="打开音效"><i data-i="mute"></i></button>
+      <button id="help" class="tool" aria-label="玩法说明"><i data-i="help"></i><span>玩法说明</span></button>
+    </div>
+  </header>
+  <div class="workspace">
+    <section class="stage panel">
+      <div id="room">
+        <canvas id="scene" width="368" height="208" aria-label="实验室里有一把钥匙、蓝色踏板、灯的开关，以及一扇上锁的门。"></canvas>
+        <div id="bubble">要怎么开门呢？</div>
+        <div class="finish" id="finish" hidden>
+          <div class="stamp" id="stamp"></div>
+          <strong id="finishTitle"></strong>
+          <div id="finishSub"></div>
+        </div>
+      </div>
+      <div class="bar">
+        <div class="readouts">
+          <div class="readout"><i data-i="clock"></i><span id="elapsed">00:00</span></div>
+          <div class="readout"><span id="tries">尝试 <b>0</b> 次</span></div>
+        </div>
+        <div class="controls">
+          <button id="speed" class="soft" aria-label="切换速度" title="切换速度"><i data-i="fast"></i><span>1×</span></button>
+          <button id="reset" class="soft" aria-label="重新开始" title="重新开始 (R)"><i data-i="reset"></i></button>
+          <button id="go"><i data-i="play"></i><span>开始实验</span></button>
+        </div>
+      </div>
+    </section>
+    <aside class="journal panel">
+      <div class="journal-head"><canvas data-art="book" width="32" height="32"></canvas><h2>实验日志</h2><span id="state" class="state">待机中</span></div>
+      <div class="scroll-area"><div id="entries" role="log" aria-live="polite" aria-label="实验记录" tabindex="0"></div></div>
+      <div class="measure" id="details" role="button" tabindex="0" aria-label="查看候选假设">
+        <div><i data-i="scope"></i><span id="metric">剩余假设</span><span id="inspect">查看推理 <span aria-hidden="true">›</span></span><strong id="score">15 <em>/ 15</em></strong></div>
+        <div id="meter" aria-hidden="true"></div>
+      </div>
+    </aside>
+    <section class="switches panel">
+      <div class="legend">
+        <h2><i id="modeIcon" data-i="lock"></i><span id="setting">秘密规则</span></h2>
+        <p id="hint">小机器人看不到你的选择。多选时，所有条件都要满足。</p>
+        <button id="shuffle"><i data-i="dice"></i><span>随机组合</span></button>
+      </div>
+      <div class="cards" aria-label="选择开门条件">
+        <button data-mask="2" aria-pressed="true"><canvas data-art="back" width="32" height="32"></canvas>背对大门<i></i></button>
+        <button data-mask="1" aria-pressed="false"><canvas data-art="key" width="32" height="32"></canvas>手持钥匙<i></i></button>
+        <button data-mask="4" aria-pressed="false"><canvas data-art="pad" width="32" height="32"></canvas>点亮踏板<i></i></button>
+        <button data-mask="8" aria-pressed="false"><canvas data-art="bulb" width="32" height="32"></canvas>关闭照明<i></i></button>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="beliefs">
+  <div class="dialog-head"><h2>小白的假设</h2><button id="closeBeliefs" aria-label="关闭"><i data-i="close"></i></button></div>
+  <p id="summary"></p>
+  <div id="combinations"></div>
+  <div class="belief-key"><span>仍有可能</span><span>已排除</span></div>
+</dialog>
+<dialog id="info">
+  <div class="dialog-head"><h2>怎么玩？</h2><button aria-label="关闭" id="closeHelp"><i data-i="close"></i></button></div>
+  <h3><i data-i="robot"></i>观察实验</h3>
+  <p>给门设下秘密规则，再点「开始实验」。比如选「背对大门」，看看小白会不会想到倒着走。你也可以在实验中途换规则，小白会保留当前位置，重新推理。</p>
+  <h3><i data-i="game"></i>我来挑战</h3>
+  <p>这次由实验室藏起两个必要条件。选两项，点「试着开门」。日志会告诉你猜对了几项，你有 4 次机会。点击场景里的钥匙、踏板、开关或大门也能选择条件。</p>
+  <h3><i data-i="scope"></i>小白是怎么想的？</h3>
+  <p>4 个条件能组成 15 种非空组合。小白先分别测试钥匙和朝向，再优先选择能把剩余假设分得最均匀的实验。即使门开了，它也会排查多余条件，直到只剩一种解释。</p>
+  <p class="small">离线推理 · 日志由实际动作和观测生成，无需联网。踏板每踩一次就切换亮灭，朝向只在门口检测。</p>
+  <div class="keytips"><kbd>空格</kbd> 操作主按钮 <kbd>R</kbd> 重来 <kbd>1–4</kbd> 选择条件</div>
+</dialog>
+<script>
+'use strict';
+/*CODE*/
+</script>
+</body>
+</html>
