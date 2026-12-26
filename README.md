@@ -1,14 +1,16 @@
 # Exit Hypothesis
 
-Pip found a key. The door stayed locked. What if the trick is to walk out backwards?
+**Can you figure out what opens the door before Pip does?**
 
-**Exit Hypothesis** is a pixel-art puzzle about testing ideas. Set a secret rule and watch Pip run experiments, or take the controls and solve a mystery door in four tries.
+Pip is a tiny robot trapped in a lab. A golden key lies in plain sight, but the lock might care more about which way Pip is facing. Pick a secret rule and watch Pip test it, or solve the puzzle yourself in four tries.
 
-![Pip tries the key, puts it back, then walks backwards through the open door.](docs/preview.gif)
+**[Download the English game](https://github.com/aryawuyitong/exit-hypothesis/archive/refs/heads/main.zip)** · [How to play](#how-to-play) · [How Pip reasons](#how-pip-reasons)
 
-## Play offline
+![Pip asks “How do I get out?”, tries the key and discovers the trick to the door.](docs/exit-hypothesis-en-9953c3612f.gif)
 
-[Download the ZIP](https://github.com/aryawuyitong/exit-hypothesis/archive/refs/heads/main.zip), extract it, and double-click [index.html](index.html). The game, art, and sound effects are all in that file. No installation, server, or API key is required.
+## How to play
+
+Extract the ZIP and open [index.html](index.html) in your browser. The game runs offline. All dialogue, controls and lab notes are in English.
 
 - **Watch Pip** — Pick one or more conditions and press **Start**. The door requires every condition you selected. Open **Theories** to see which rules still fit the evidence. Changing the rule mid-run clears Pip’s observations.
 - **Play** — The lab secretly picks two conditions. Select a pair and press **Try door**. The log reports how many you got right. If neither matched, try the other two.
