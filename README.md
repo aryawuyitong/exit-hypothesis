@@ -1,50 +1,50 @@
-# Little Scientist · 小小科学家
+# Exit Hypothesis
 
-A pixel-art puzzle about a robot that tests hypotheses. Choose a secret door rule and watch the robot figure it out, or try to solve the puzzle yourself.
+Pip found a key. The door stayed locked. What if the trick is to walk out backwards?
 
-给实验室的门设一条秘密规则，看看机器人小白要做几次实验才能逃出去。试试只选「背对大门」，它会先去找钥匙。
+**Exit Hypothesis** is a pixel-art puzzle about testing ideas. Set a secret rule and watch Pip run experiments, or take the controls and solve a mystery door in four tries.
 
-![小白尝试用钥匙开门，随后发现倒着走就能出去](docs/preview.gif)
+![Pip tries the key, puts it back, then walks backwards through the open door.](docs/preview.gif)
 
-## Play offline · 离线运行
+## Play offline
 
-Download the repository ZIP, extract it, and open **index.html** in a browser. The game UI is in Chinese. No installation, server, or API key is required.
+[Download the ZIP](https://github.com/aryawuyitong/exit-hypothesis/archive/refs/heads/main.zip), extract it, and double-click [index.html](index.html). The game, art, and sound effects are all in that file. No installation, server, or API key is required.
 
-下载并解压仓库，双击 [index.html](index.html) 就能玩。也可以单独下载这个文件，它包含游戏所需的全部代码与素材。
+- **Watch Pip** — Pick one or more conditions and press **Start**. The door requires every condition you selected. Open **Theories** to see which rules still fit the evidence. Changing the rule mid-run clears Pip’s observations.
+- **Play** — The lab secretly picks two conditions. Select a pair and press **Try door**. The log reports how many you got right. If neither matched, try the other two.
+- **Controls** — Press **Space** for the main action, **R** to reset, or **1–4** to toggle conditions. You can also click the door, key, floor pad, or light switch in the room. Sound starts off.
 
-- **观察实验** — 选择一个或多个条件，按「开始实验」。点击「查看推理」可以看到哪些假设已经被排除。实验中途可以改规则，小白会重新收集证据。
-- **我来挑战** — 门有两个隐藏条件。每次选两项，根据日志里的命中数量，在四次机会内找出正确组合。
-- **操作** — 空格控制开始和暂停，数字键 1–4 切换条件，R 重置。可选择 1×、2× 或 4× 速度。音效默认关闭。
+## How Pip reasons
 
-## How the agent learns · 推理机制
+Four conditions give Pip 15 possible rules. Each rule requires at least one condition.
 
-The agent uses local hypothesis elimination. It has no access to the secret rule. Its inputs are the configuration it tested and whether the door opened.
-
-| Bit | Condition | 条件 |
+| Condition | What the door checks | Bit |
 | --- | --- | --- |
-| 1 | Carry the key | 手持钥匙 |
-| 2 | Face away from the door | 背对大门 |
-| 4 | Activate the floor switch | 点亮踏板 |
-| 8 | Turn off the lights | 关闭照明 |
+| Face away | Pip has its back to the door when testing the lock. | 2 |
+| Hold key | Pip is carrying the key. | 1 |
+| Pad on | The floor pad is lit. Each step on it toggles its state. | 4 |
+| Lights off | The room lights are off. | 8 |
 
-The door opens if every required bit is present. For each of the 15 nonempty rules, the agent checks whether that rule would have predicted the observed result. It discards inconsistent rules. After two simple probes, if needed, it prefers tests that divide the remaining candidates as evenly as possible. Movement cost breaks ties.
+The game keeps the secret rule separate from the agent. After each test, the agent receives the conditions it tried and whether the door opened. It discards every rule that predicted the wrong result.
 
-门开了，实验有时还会继续。比如小白手持钥匙、背对门时成功了，它还要分别验证这两个条件是否都必要。实验日志由程序根据动作与结果生成，不调用大语言模型。
+Pip starts with the key, then tests orientation if the first result leaves room for doubt. Later experiments aim to split the remaining possibilities as evenly as possible. When two tests are equally informative, Pip prefers the one that requires fewer changes, with a lower cost for turning around.
 
-## Source map · 源码
+An open door can leave a question unanswered. If Pip held the key and faced away, did both matter? Pip keeps testing until only one explanation fits, then exits. The agent runs locally using deterministic logic. The log describes its actions and observations.
 
-| File | What to edit |
+## Modify the game
+
+Edit the source files, then rebuild the standalone page with Node.js 18 or later. There are no packages to install.
+
+| File | Purpose |
 | --- | --- |
-| [src/brain.js](src/brain.js) | Hypothesis selection and elimination · 推理策略 |
-| [src/ui.js](src/ui.js) | Game state, routing, experiments, input and logs · 游戏逻辑 |
-| [src/art.js](src/art.js) | Canvas pixel art and animation · 场景和角色 |
-| [src/sfx.js](src/sfx.js) | Web Audio sound effects · 音效 |
-| [src/game.html](src/game.html) and [src/style.css](src/style.css) | Page template and responsive layout · 界面 |
-| [build.mjs](build.mjs) | Bundle the files into the standalone page · 离线打包 |
+| [src/brain.js](src/brain.js) | Choose experiments and eliminate inconsistent rules |
+| [src/ui.js](src/ui.js) | Manage the room, movement, input, and experiment log |
+| [src/art.js](src/art.js) | Draw and animate the pixel art on Canvas |
+| [src/sfx.js](src/sfx.js) | Synthesize sound effects with Web Audio |
+| [src/game.html](src/game.html) and [src/style.css](src/style.css) | Define the interface and responsive layout |
+| [build.mjs](build.mjs) | Bundle the source into a single HTML file |
 
-## Build and test · 开发
-
-Use Node.js 18+ with no additional packages. Edit files in `src/`, run the following commands from the repository root, then reopen `index.html`.
+Run these commands from the project root.
 
 ```sh
 node build.mjs
@@ -53,4 +53,4 @@ node tests/brain-test.js
 node tests/simulation-test.js
 ```
 
-The first test covers 15 rules × 16 initial configurations. The second runs the game loop with a simulated DOM and clock. It checks automatic and manual play, pause and resume, rule changes, wins and losses. Visual layout and sound need a browser to review.
+The first test covers all 15 rules from each of 16 starting configurations. The second uses a simulated DOM and clock to check both modes, pauses, mid-run rule changes, wins, and losses. Open the rebuilt page in a browser to review the layout and sound.

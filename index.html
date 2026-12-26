@@ -1,18 +1,19 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>小小科学家 · Little Scientist</title>
+<title>Exit Hypothesis</title>
 <style>
 :root {
   --ink:#253345;--text:#253345;--sage:#137565;--mint:#a9eed6;--paper:#fffdf5;--line:#d8dacd;
   --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  font:16px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;
   color:var(--text);background-color:#f6f4e8;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body,h1,h2,h3,p{margin:0}
 body{min-height:100vh;min-height:100svh;background:radial-gradient(#d8dacb 1px,transparent 1.15px) 0 0/18px 18px;display:flex;align-items:center}
 button{font:inherit;line-height:1.2;color:var(--ink);font-weight:650;border:none;appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;white-space:nowrap;padding:0;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .13s,transform .13s,box-shadow .13s}
@@ -26,8 +27,8 @@ header,.brand,nav,.tools,.bar,.readouts,.readout,.controls,.journal-head,.legend
 header{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin:0 0 22px}
 .brand{gap:12px}
 .brand canvas{width:55px;height:55px}
-h1{font-weight:900;font-size:28px;letter-spacing:1px;line-height:1.25;-webkit-text-stroke:.55px}
-.brand span{display:block;font:800 11px/1.4 var(--mono);letter-spacing:2px;margin-top:2px;color:#41726a}
+h1{font-weight:850;font-size:27px;letter-spacing:-.8px;line-height:1.2;white-space:nowrap}
+.brand span{display:block;font:800 11px/1.4 var(--mono);letter-spacing:2.6px;margin-top:4px;color:#41726a}
 nav{border:2px solid var(--ink);padding:4px;background:#e8e7da;border-radius:14px;box-shadow:inset 0 2px #293a4714}
 nav button{color:#495461;padding:0 19px;height:37px;border:2px solid transparent;border-radius:9px;font-size:15px}
 nav button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);background:#fffdf5;box-shadow:0 2px var(--ink)}
@@ -40,7 +41,7 @@ nav button[aria-pressed=false]:hover{background:#f4f3e9}
 .panel{border:3px solid var(--ink);background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 4px var(--ink)}
 #room{position:relative;isolation:isolate;overflow:hidden;background:#a8d1c0;container-type:inline-size}
 #scene{width:100%;height:auto;aspect-ratio:368/208;outline:0}
-#bubble{position:absolute;left:48%;top:53%;transform:translate(-50%,-100%);background:#fffef4;padding:7px 13px;font-size:clamp(12px,2.05cqw,16px);font-weight:650;letter-spacing:.2px;line-height:1.45;border:2px solid #23344a;border-radius:10px;box-shadow:0 2px #1f384936;white-space:nowrap;pointer-events:none}
+#bubble{position:absolute;left:48%;top:53%;transform:translate(-50%,-100%);background:#fffef4;padding:7px 13px;font-size:clamp(12px,2.05cqw,16px);font-weight:650;letter-spacing:.2px;line-height:1.45;border:2px solid #23344a;border-radius:10px;box-shadow:0 2px #1f384936;width:max-content;max-width:40%;text-align:center;text-wrap:balance;pointer-events:none}
 #bubble:before,#bubble:after{content:'';position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top:10px solid #23344a}
 #bubble:after{margin-top:-3px;border-top-color:#fffef4}
 .bar{min-height:77px;padding:13px 19px 16px;justify-content:space-between;border-top:3px solid var(--ink);gap:8px;background:#fffcf1}
@@ -57,8 +58,8 @@ nav button[aria-pressed=false]:hover{background:#f4f3e9}
 .journal{display:flex;flex-direction:column}
 .journal-head{padding:15px 20px;gap:9px;border-bottom:2px solid #d9dacc;background:#fffbee}
 .journal-head canvas{width:32px;height:32px}
-h2{font-size:19px;line-height:1.45;letter-spacing:.5px;font-weight:800}
-.state{margin-left:auto;border-radius:20px;background:#e9ebe4;color:#4b585a;padding:4px 10px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:650}
+h2{font-size:19px;line-height:1.45;letter-spacing:-.3px;font-weight:800}
+.state{margin-left:auto;border-radius:20px;white-space:nowrap;background:#e9ebe4;color:#4b585a;padding:4px 10px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:650}
 .state:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
 .state[data-color=go]{background:#d6f7e5;color:#107160}
 .state[data-color=wait]{background:#fff0ba;color:#7e590b}
@@ -73,7 +74,7 @@ h2{font-size:19px;line-height:1.45;letter-spacing:.5px;font-weight:800}
 .hypo .tag{background:#ffeb9f}.act .tag{background:#cfefdf}.fail .tag{background:#ffd9c7}.info .tag{background:#dedafc}.win .tag{background:#a4edc9}
 .row h3{font-size:15px;line-height:1.4;margin:3px 0 5px;font-weight:750;justify-content:space-between;gap:5px}
 time{font:600 12px var(--mono);color:#737f84;letter-spacing:.5px}
-.row p{font-size:14px;line-height:1.7;color:#43515d;overflow-wrap:anywhere}
+.row p{font-size:14px;line-height:1.55;color:#43515d;overflow-wrap:anywhere}
 .row.win p{color:#12705f;font-weight:650}
 .measure{border-top:2px solid #e2e3d7;padding:14px 20px 18px;background:#f9f8ed}
 .measure>div:first-child{gap:7px;font-size:14px;font-weight:650}
@@ -85,12 +86,12 @@ time{font:600 12px var(--mono);color:#737f84;letter-spacing:.5px}
 #meter .lit{background:#41b999;box-shadow:inset 0 -2px #208d7c}
 .switches{grid-column:1/-1;padding:17px 23px 23px;background:#fffcf2}
 .legend{gap:16px;margin-bottom:15px}
-.legend h2{gap:9px}
+.legend h2{gap:9px;flex:none;white-space:nowrap}
 .legend h2 i{width:21px;height:21px}
 .legend p{color:#5a656c;font-size:14px}
 #shuffle{height:33px;margin-left:auto;font-size:13px;gap:7px;border:1.7px solid;border-radius:8px;padding:0 12px;box-shadow:0 2px var(--ink)}
 #shuffle i{width:17px;height:17px}
-.cards{display:grid;gap:15px;grid-template-columns:repeat(4,1fr)}
+.cards{display:grid;gap:15px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .cards button{font-size:16px;gap:12px;border:2px solid var(--ink);border-radius:12px;background:#fffefa;box-shadow:0 3px var(--ink);justify-content:flex-start;padding:9px 17px 9px 14px;height:65px}
 .cards canvas{width:41px;height:41px}
 .cards i{width:19px;height:19px;margin-left:auto;border:2px solid #abb4b0;border-radius:5px}
@@ -102,19 +103,20 @@ time{font:600 12px var(--mono);color:#737f84;letter-spacing:.5px}
  #go:hover{background:#ffda6d;transform:translateY(-2px);box-shadow:inset 0 3px #ffecab,0 5px var(--ink)}
 }
 body button:active:not(:disabled):not([aria-pressed=false]),body .cards button:active:not(:disabled),#go:active{transform:translateY(2px);box-shadow:0 1px var(--ink)}
-#toast{position:fixed;z-index:9;bottom:19px;left:50%;transform:translateX(-50%);border-radius:12px;padding:11px 19px;background:var(--ink);color:white;font-size:14px;max-width:92vw;white-space:nowrap;box-shadow:0 3px 12px #18273830}
-.finish{position:absolute;transform:translate(-50%,-50%);left:50%;top:54%;padding:3cqw 4cqw;border:3px solid var(--ink);border-radius:16px;text-align:center;background:var(--paper);box-shadow:0 5px var(--ink),0 0 0 120vw #162f4226;pointer-events:none;white-space:nowrap}
+#toast{position:fixed;z-index:9;bottom:19px;left:50%;transform:translateX(-50%);border-radius:12px;padding:11px 19px;background:var(--ink);color:white;font-size:14px;width:max-content;max-width:92vw;text-align:center;box-shadow:0 3px 12px #18273830}
+.finish{position:absolute;transform:translate(-50%,-50%);left:50%;top:54%;padding:3cqw 4cqw;border:3px solid var(--ink);border-radius:16px;text-align:center;background:var(--paper);box-shadow:0 5px var(--ink),0 0 0 120vw #162f4226;pointer-events:none;width:max-content;max-width:94%;text-wrap:balance}
 .finish .stamp{font-size:clamp(12px,2cqw,16px);font-weight:700;color:var(--sage)}
 .finish strong{display:block;font-size:clamp(18px,3.6cqw,30px);margin:4px 0}
 #finishSub{font-size:clamp(12px,2cqw,16px)}
 dialog{max-width:min(480px,91vw);border:3px solid var(--ink);color:var(--ink);background:#fffdf5;padding:22px 26px 26px;border-radius:18px;box-shadow:0 5px var(--ink)}
 dialog::backdrop{background:#142b417a}
 .dialog-head{justify-content:space-between;border-bottom:2px solid #dfdfd3;padding-bottom:12px}
-#closeHelp{width:30px;height:30px;background:#eeeee2;border-radius:8px}
+#closeBeliefs,#closeHelp{width:30px;height:30px;background:#eeeee2;border-radius:8px}
 dialog h3{font-size:16px;gap:9px;margin:17px 0 6px}
 dialog p,.keytips{font-size:14px;color:#47535e;line-height:1.7}
 dialog .small,.keytips{font-size:13px;margin-top:14px}
-.keytips{gap:8px;flex-wrap:wrap}
+.keytips{gap:10px 16px;flex-wrap:wrap}
+.keytips span{display:inline-flex;align-items:center;gap:6px}
 kbd{font:bold 13px var(--mono);background:#f2f1e6;border:1px solid #a6a99e;box-shadow:0 1px #a6a99e;border-radius:5px;padding:3px 6px}
 @media(max-height:790px) and (min-width:901px){
  main{padding:15px 0 20px;width:min(1100px,95%,max(935px,141vh))}
@@ -132,9 +134,9 @@ kbd{font:bold 13px var(--mono);background:#f2f1e6;border:1px solid #a6a99e;box-s
 }
 @media(max-width:900px){
  main{max-width:735px;width:94%;padding:19px 0 25px}
- .workspace{grid-template-columns:1fr;gap:18px}
+ .workspace{grid-template-columns:minmax(0,1fr);gap:18px}
  .journal{grid-row:3;min-height:355px}.switches{grid-row:2;padding:14px 17px 19px}
- .cards button{font-size:14px;gap:6px;padding:7px 9px;height:53px}
+ .cards button{font-size:14px;gap:6px;padding:7px 8px;height:53px}
  .cards canvas{width:32px;height:32px}.cards i{width:16px;height:16px;border-width:1.5px}
  .legend{gap:11px;margin-bottom:12px}.legend p{font-size:12px}.legend h2{font-size:17px}
  #help span{display:none}#help{width:40px;padding:0}.tools{gap:9px}
@@ -142,6 +144,10 @@ kbd{font:bold 13px var(--mono);background:#f2f1e6;border:1px solid #a6a99e;box-s
  nav button{padding:0 11px;gap:6px;font-size:14px}
  header{margin-bottom:16px;gap:9px;grid-template-columns:auto 1fr auto}nav{justify-self:center}
  .bar{min-height:65px}.journal-head{padding:10px 16px}.measure{padding:10px 16px 13px}
+}
+@media(min-width:651px) and (max-width:760px){
+ .cards{grid-template-columns:1fr 1fr}
+ .cards button{padding:6px 14px;gap:12px;height:48px}
 }
 @media(max-width:650px){
  main{padding:14px 0 23px;max-width:560px;width:94%}header{grid-template-columns:1fr auto;gap:13px;margin-bottom:12px}
@@ -164,13 +170,15 @@ kbd{font:bold 13px var(--mono);background:#f2f1e6;border:1px solid #a6a99e;box-s
  .journal{min-height:328px}.journal-head{padding:8px 12px}h2{font-size:16px}.journal-head canvas{width:26px;height:26px}
  .row h3{font-size:14px}#entries{padding:12px}.measure{padding:9px 13px 12px}#meter{margin-top:6px}
  .measure>div:first-child{font-size:13px}.measure strong{font-size:14px}
- .finish{padding:10px 14px;border-width:2px;max-width:96%;white-space:normal;width:max-content}
+ .finish{padding:10px 14px;border-width:2px;max-width:96%}
+ dialog{padding:15px 17px 20px}
 }
 @media(max-width:368px){
- .cards canvas{width:26px;height:26px}.cards button{font-size:13px;gap:5px}.cards i{width:14px;height:14px}
+ h1{font-size:19px}.brand canvas{width:37px;height:37px}.tools{gap:7px}
+ .cards canvas{width:25px;height:25px}.cards button{font-size:12px;gap:4px;padding-inline:6px}.cards i{width:14px;height:14px}
  #speed i{display:none}#speed{min-width:35px}.bar{padding:7px 8px 10px}#go{min-width:92px;padding:0 5px}
 }
-#bubble.at-door{transform:translate(-100%,-20%)}
+#bubble.at-door{transform:translate(-100%,-20%);max-width:54%}
 #bubble.at-door:before,#bubble.at-door:after{left:100%;top:50%;margin:-7px 0 0;border:7px solid transparent;border-left:9px solid #23344a}
 #bubble.at-door:after{margin-left:-3px;border-left-color:#fffef4}
 #details[role=button]{cursor:pointer}
@@ -186,7 +194,7 @@ kbd{font:bold 13px var(--mono);background:#f2f1e6;border:1px solid #a6a99e;box-s
 #combinations .excluded{background:#eeeee6}
 #combinations .excluded canvas{filter:grayscale(1);opacity:.38}
 #combinations .excluded:after{content:"";position:absolute;width:75%;height:2px;background:#858c91;transform:rotate(-11deg)}
-#combinations canvas{width:min(6vw,30px);height:min(6vw,30px)}
+#combinations canvas{width:min(6vw,30px);height:auto;min-width:0;aspect-ratio:1}
 .belief-key,.belief-key span{display:flex;align-items:center;gap:7px}
 .belief-key{justify-content:center;margin:16px 0 0;gap:22px;font-size:13px;color:#40545c}
 .belief-key span:before{content:"";display:block;width:13px;height:13px;border-radius:4px;background:#c9f4de;border:1px solid #399980}
@@ -198,24 +206,24 @@ kbd{font:bold 13px var(--mono);background:#f2f1e6;border:1px solid #a6a99e;box-s
 <body>
 <main>
   <header>
-    <div class="brand"><canvas width="36" height="36" data-art="logo"></canvas>
-      <div><h1>小小科学家</h1><span>LITTLE SCIENTIST</span></div>
+    <div class="brand"><canvas width="36" height="36" data-art="logo" aria-hidden="true"></canvas>
+      <div><h1>Exit Hypothesis</h1><span>LOGIC LAB</span></div>
     </div>
-    <nav aria-label="游戏模式">
-      <button id="auto" aria-pressed="true"><i data-i="robot"></i>观察实验</button>
-      <button id="manual" aria-pressed="false"><i data-i="game"></i>我来挑战</button>
+    <nav aria-label="Game mode">
+      <button id="auto" aria-pressed="true"><i data-i="robot"></i>Watch Pip</button>
+      <button id="manual" aria-pressed="false"><i data-i="game"></i>Play</button>
     </nav>
     <div class="tools">
-      <button id="sound" class="tool" aria-pressed="false" title="打开音效" aria-label="打开音效"><i data-i="mute"></i></button>
-      <button id="help" class="tool" aria-label="玩法说明"><i data-i="help"></i><span>玩法说明</span></button>
+      <button id="sound" class="tool" aria-pressed="false" title="Enable sound" aria-label="Enable sound"><i data-i="mute"></i></button>
+      <button id="help" class="tool" aria-label="How to play" aria-haspopup="dialog" aria-controls="info"><i data-i="help"></i><span>How to play</span></button>
     </div>
   </header>
   <div class="workspace">
-    <section class="stage panel">
+    <section class="stage panel" aria-label="Lab">
       <div id="room">
-        <canvas id="scene" width="368" height="208" aria-label="实验室里有一把钥匙、蓝色踏板、灯的开关，以及一扇上锁的门。"></canvas>
-        <div id="bubble">要怎么开门呢？</div>
-        <div class="finish" id="finish" hidden>
+        <canvas id="scene" width="368" height="208" role="img" aria-label="Pip is in a lab with a key, a blue floor pad, a light switch and a locked exit."></canvas>
+        <div id="bubble">How do I get out?</div>
+        <div class="finish" id="finish" role="status" hidden>
           <div class="stamp" id="stamp"></div>
           <strong id="finishTitle"></strong>
           <div id="finishSub"></div>
@@ -223,61 +231,61 @@ kbd{font:bold 13px var(--mono);background:#f2f1e6;border:1px solid #a6a99e;box-s
       </div>
       <div class="bar">
         <div class="readouts">
-          <div class="readout"><i data-i="clock"></i><span id="elapsed">00:00</span></div>
-          <div class="readout"><span id="tries">尝试 <b>0</b> 次</span></div>
+          <div class="readout"><i data-i="clock"></i><span id="elapsed" role="timer" aria-label="Elapsed time">00:00</span></div>
+          <div class="readout"><span id="tries">Tries <b>0</b></span></div>
         </div>
         <div class="controls">
-          <button id="speed" class="soft" aria-label="切换速度" title="切换速度"><i data-i="fast"></i><span>1×</span></button>
-          <button id="reset" class="soft" aria-label="重新开始" title="重新开始 (R)"><i data-i="reset"></i></button>
-          <button id="go"><i data-i="play"></i><span>开始实验</span></button>
+          <button id="speed" class="soft" title="Change speed"><i data-i="fast"></i><b class="sr-only">Change speed, currently </b><span>1×</span></button>
+          <button id="reset" class="soft" aria-label="Reset" title="Reset (R)" aria-keyshortcuts="R"><i data-i="reset"></i></button>
+          <button id="go" aria-keyshortcuts="Space"><i data-i="play"></i><span>Start</span></button>
         </div>
       </div>
     </section>
-    <aside class="journal panel">
-      <div class="journal-head"><canvas data-art="book" width="32" height="32"></canvas><h2>实验日志</h2><span id="state" class="state">待机中</span></div>
-      <div class="scroll-area"><div id="entries" role="log" aria-live="polite" aria-label="实验记录" tabindex="0"></div></div>
-      <div class="measure" id="details" role="button" tabindex="0" aria-label="查看候选假设">
-        <div><i data-i="scope"></i><span id="metric">剩余假设</span><span id="inspect">查看推理 <span aria-hidden="true">›</span></span><strong id="score">15 <em>/ 15</em></strong></div>
+    <aside class="journal panel" aria-labelledby="journal-title">
+      <div class="journal-head"><canvas data-art="book" width="32" height="32" aria-hidden="true"></canvas><h2 id="journal-title">Lab notes</h2><span id="state" class="state">Ready</span></div>
+      <div class="scroll-area"><div id="entries" role="log" aria-live="polite" aria-label="Experiment log" tabindex="0"></div></div>
+      <div class="measure" id="details" role="button" tabindex="0" aria-label="View possible theories">
+        <div><i data-i="scope"></i><span id="metric">Theories</span><span id="inspect">View all <span aria-hidden="true">›</span></span><strong id="score">15 <em>/ 15</em></strong></div>
         <div id="meter" aria-hidden="true"></div>
       </div>
     </aside>
-    <section class="switches panel">
+    <section class="switches panel" aria-labelledby="setting">
       <div class="legend">
-        <h2><i id="modeIcon" data-i="lock"></i><span id="setting">秘密规则</span></h2>
-        <p id="hint">小机器人看不到你的选择。多选时，所有条件都要满足。</p>
-        <button id="shuffle"><i data-i="dice"></i><span>随机组合</span></button>
+        <h2><i id="modeIcon" data-i="lock"></i><span id="setting">Secret rule</span></h2>
+        <p id="hint">Pip can't see your choices. The door requires every condition you select.</p>
+        <button id="shuffle"><i data-i="dice"></i><span>Shuffle</span></button>
       </div>
-      <div class="cards" aria-label="选择开门条件">
-        <button data-mask="2" aria-pressed="true"><canvas data-art="back" width="32" height="32"></canvas>背对大门<i></i></button>
-        <button data-mask="1" aria-pressed="false"><canvas data-art="key" width="32" height="32"></canvas>手持钥匙<i></i></button>
-        <button data-mask="4" aria-pressed="false"><canvas data-art="pad" width="32" height="32"></canvas>点亮踏板<i></i></button>
-        <button data-mask="8" aria-pressed="false"><canvas data-art="bulb" width="32" height="32"></canvas>关闭照明<i></i></button>
+      <div class="cards" role="group" aria-label="Door conditions" aria-describedby="hint">
+        <button data-mask="2" aria-pressed="true" aria-keyshortcuts="1" title="Face away from the door (1)"><canvas data-art="back" width="32" height="32" aria-hidden="true"></canvas>Face away<i></i></button>
+        <button data-mask="1" aria-pressed="false" aria-keyshortcuts="2" title="Hold the key (2)"><canvas data-art="key" width="32" height="32" aria-hidden="true"></canvas>Hold key<i></i></button>
+        <button data-mask="4" aria-pressed="false" aria-keyshortcuts="3" title="Light up the floor pad (3)"><canvas data-art="pad" width="32" height="32" aria-hidden="true"></canvas>Pad on<i></i></button>
+        <button data-mask="8" aria-pressed="false" aria-keyshortcuts="4" title="Turn off the lights (4)"><canvas data-art="bulb" width="32" height="32" aria-hidden="true"></canvas>Lights off<i></i></button>
       </div>
     </section>
   </div>
 </main>
 <div id="toast" role="status" hidden></div>
-<dialog id="beliefs">
-  <div class="dialog-head"><h2>小白的假设</h2><button id="closeBeliefs" aria-label="关闭"><i data-i="close"></i></button></div>
+<dialog id="beliefs" aria-labelledby="beliefs-title" aria-describedby="summary">
+  <div class="dialog-head"><h2 id="beliefs-title">Pip's theories</h2><button id="closeBeliefs" aria-label="Close"><i data-i="close"></i></button></div>
   <p id="summary"></p>
   <div id="combinations"></div>
-  <div class="belief-key"><span>仍有可能</span><span>已排除</span></div>
+  <div class="belief-key"><span>Possible</span><span>Ruled out</span></div>
 </dialog>
-<dialog id="info">
-  <div class="dialog-head"><h2>怎么玩？</h2><button aria-label="关闭" id="closeHelp"><i data-i="close"></i></button></div>
-  <h3><i data-i="robot"></i>观察实验</h3>
-  <p>给门设下秘密规则，再点「开始实验」。比如选「背对大门」，看看小白会不会想到倒着走。你也可以在实验中途换规则，小白会保留当前位置，重新推理。</p>
-  <h3><i data-i="game"></i>我来挑战</h3>
-  <p>这次由实验室藏起两个必要条件。选两项，点「试着开门」。日志会告诉你猜对了几项，你有 4 次机会。点击场景里的钥匙、踏板、开关或大门也能选择条件。</p>
-  <h3><i data-i="scope"></i>小白是怎么想的？</h3>
-  <p>4 个条件能组成 15 种非空组合。小白先分别测试钥匙和朝向，再优先选择能把剩余假设分得最均匀的实验。即使门开了，它也会排查多余条件，直到只剩一种解释。</p>
-  <p class="small">离线推理 · 日志由实际动作和观测生成，无需联网。踏板每踩一次就切换亮灭，朝向只在门口检测。</p>
-  <div class="keytips"><kbd>空格</kbd> 操作主按钮 <kbd>R</kbd> 重来 <kbd>1–4</kbd> 选择条件</div>
+<dialog id="info" aria-labelledby="help-title">
+  <div class="dialog-head"><h2 id="help-title">How to play</h2><button aria-label="Close" id="closeHelp"><i data-i="close"></i></button></div>
+  <h3><i data-i="robot"></i>Watch Pip</h3>
+  <p>Choose a secret rule and press <strong>Start</strong>. Try <strong>Face away</strong> on its own. Will Pip think to walk out backwards? If you change the rule mid-run, Pip stays put and starts a fresh investigation.</p>
+  <h3><i data-i="game"></i>Play</h3>
+  <p>Two hidden conditions unlock the door. Pick two and press <strong>Try door</strong>. Check the lab notes to see how many you got right. You have four tries.</p>
+  <p class="small">Use the cards or click the door, key, pad or light switch in the lab. Each step on the pad toggles it. Pip's direction only matters at the door.</p>
+  <h3><i data-i="scope"></i>How does Pip figure it out?</h3>
+  <p>Four conditions give 15 possible rules. Pip tries the key first, then facing away if needed. Next, Pip looks for tests that split the remaining theories as evenly as possible. Even after the door opens, Pip keeps testing until only one rule fits.</p>
+  <div class="keytips"><span><kbd>Space</kbd> Main action</span><span><kbd>R</kbd> Reset</span><span><kbd>1–4</kbd> Toggle conditions</span></div>
 </dialog>
 <script>
 'use strict';
 (()=>{
-/* Little Scientist · original sprites and tile art, drawn on a 368 × 208 grid. */
+/* Exit Hypothesis · original sprites and tile art, drawn on a 368 × 208 grid. */
 const Studio = (() => {
   const W=368,H=208, ink='#23344a', deep='#16283b', metal='#587185', white='#fff9e3',
     sun='#ffca39', gold='#db7c22', aqua='#57edcd', mint='#8bffdc';
@@ -806,16 +814,18 @@ document.querySelectorAll('i[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));
 document.querySelectorAll('[data-art]').forEach(e=>Studio.icon(e,e.dataset.art));
 const draw=Studio.init($('scene'));
 const buttons=[...document.querySelectorAll('[data-mask]')];
-const bits=[1,2,4,8], names={1:'手持钥匙',2:'背对大门',4:'点亮踏板',8:'关闭照明'};
+const bits=[1,2,4,8], names={1:'Hold key',2:'Face away',4:'Pad on',8:'Lights off'};
 const list=m=>bits.filter(k=>m&k);
-const describe=(m,sep='、')=>list(m).map(k=>names[k]).join(sep)||'不加任何条件';
+const describe=(m,sep=' + ')=>list(m).map(k=>names[k]).join(sep)||'No conditions';
 const possibilities=[3,5,6,9,10,12];
 const tags={goal:'flag',watch:'glass',hypo:'bulb',act:'flask',fail:'close',win:'check',info:'robot'};
 let auto=true, rule=2, guess=0, world=2, phase='idle', speed=1, audioOn=false, moves=0, ms=0,
     previous=-1, brain, bot, queue=[], tried=[], current=null, clock=0, toastID, lastFrame=0, history=[], pausedByHelp=false;
 const pad2=n=>String(n).padStart(2,'0');
 const format=()=>pad2(Math.floor(ms/60000))+':'+pad2(Math.floor(ms/1000)%60);
-const statusMap={idle:['待机中',''],running:['实验中','go'],pause:['已暂停','wait'],pick:['等你选择','wait'],won:['已通关','go'],lost:['已结束','end']};
+const statusMap={idle:['Ready',''],running:['Running','go'],pause:['Paused','wait'],pick:['Your turn','wait'],won:['Solved','go'],lost:['Game over','end']};
+const tries=n=>n+(n===1?' try':' tries');
+const theories=n=>n+(n===1?' theory':' theories');
 const setText=(el,str)=>{if(el.textContent!==str)el.textContent=str};
 function log(type,title,message){
   let entry=document.createElement('div');entry.className='row '+type;
@@ -835,14 +845,14 @@ function speak(text=''){
 }
 function metric(){
   const n=auto?brain.candidates().length:4-moves, total=auto?15:4;
-  $('metric').textContent=auto?'剩余假设':'剩余机会';
+  $('metric').textContent=auto?'Theories':'Tries left';
   $('inspect').hidden=!auto;
   $('details').tabIndex=auto?0:-1;
   $('details').setAttribute('role',auto?'button':'status');
-  $('details').setAttribute('aria-label',auto?'查看候选假设，剩余 '+n+' 种':'剩余 '+n+' 次机会');
+  $('details').setAttribute('aria-label',auto?'Inspect theories, '+theories(n)+' left':tries(n)+' left');
   $('score').innerHTML=n+' <em>/ '+total+'</em>';
   $('meter').innerHTML=Array.from({length:total},(_,i)=>'<span class="'+(i<n?'lit':'')+'"></span>').join('');
-  $('tries').innerHTML='尝试 <b>'+moves+'</b> 次';
+  $('tries').innerHTML='Tries <b>'+moves+'</b>';
 }
 function cards(){
   const selection=auto?rule:guess;
@@ -851,17 +861,17 @@ function cards(){
     el.setAttribute('aria-pressed',on);el.querySelector('i').innerHTML=on?svg('check'):'';
     el.disabled=!auto&&phase!=='pick';
   }
-  $('hint').textContent=auto?'小白看不到你的选择。多选时，所有条件都要满足。':
-    phase==='lost'||phase==='won'?'本局答案已揭晓。换一关再试试吧！':
-    '选出 2 个开门条件，4 次内找出正确组合。已选 '+list(guess).length+' / 2';
+  $('hint').textContent=auto?'Pip can’t see your choices. The door requires every condition you select.':
+    phase==='lost'||phase==='won'?'The correct pair is highlighted. Ready for another puzzle?':
+    'Find the hidden pair in 4 tries. Selected '+list(guess).length+' / 2';
 }
 function update(){
   $('state').textContent=statusMap[phase][0];$('state').dataset.color=statusMap[phase][1];
-  const [icon,txt]=phase==='running'?['pause','暂停'] :phase==='pause'?['play','继续'] :
-    phase==='won'||phase==='lost'?['reset',auto?'再来一局':'下一关']:auto?['play','开始实验']:['play','试着开门'];
+  const [icon,txt]=phase==='running'?['pause','Pause'] :phase==='pause'?['play','Resume'] :
+    phase==='won'||phase==='lost'?['reset',auto?'Reset':'Next puzzle']:auto?['play','Start']:['play','Try door'];
   $('go').classList.toggle('paused',phase==='running');
   $('go').querySelector('i').innerHTML=svg(icon);$('go').querySelector('span').textContent=txt;
-  $('go').title=txt+'（空格）';
+  $('go').title=txt+' (Space)';
   metric();cards()
 }
 function newRoom({fresh=false,keep=false}={}){
@@ -875,21 +885,21 @@ function newRoom({fresh=false,keep=false}={}){
   bot={x:keep?prev.x:176,y:keep?Math.max(prev.y,114):162,dir:'down',mask:keep?prev.mask:0,walk:false,door:0,flash:false,mood:'',gone:false,win:false};
   $('entries').replaceChildren();
   $('auto').setAttribute('aria-pressed',auto);$('manual').setAttribute('aria-pressed',!auto);
-  $('setting').textContent=auto?'秘密规则':'你的猜测';
+  $('setting').textContent=auto?'Secret rule':'Your guess';
   $('modeIcon').innerHTML=svg(auto?'lock':'game');
-  $('shuffle').querySelector('span').textContent=auto?'随机组合':'换一关';
+  $('shuffle').querySelector('span').textContent=auto?'Shuffle':'New puzzle';
   if(auto){
-    if(keep)log('info','规则变了','旧的实验结果不再可靠。我要重新验证！');
+    if(keep)log('info','Rule change','The door has a new rule. Time to start my tests over!');
     else{
-      log('goal','实验目标','找出开门的必要条件，逃出实验室。');
-      log('watch','观察环境','门锁着。地上有把金钥匙，旁边还有蓝色踏板和电灯开关。');
+      log('goal','Goal','Figure out what opens the door and escape the lab.');
+      log('watch','First look','The door is locked. I see a gold key, a blue pad and a light switch.');
     }
-    log('hypo','提出假设','有锁就得有钥匙吧？我想先拿着它去试试。');
-    speak(keep?'咦，规则变了？':'要怎么开门呢？')
+    log('hypo','First guess','A lock needs a key, right? I’ll try that first.');
+    speak(keep?'New rule?':'How do I get out?')
   }else{
-    log('goal','神秘双重锁','门上有两道机关。请从 4 个条件中选出 2 个，让小白去试。');
-    log('hypo','挑战提示','每次开门后，我会告诉你猜中了几项。根据这个数字排除组合，4 次内就能过关。');
-    speak('这次听你指挥！')
+    log('goal','Double lock','Two conditions open this door. Pick a pair and I’ll test it.');
+    log('hypo','How to play','After each try, I’ll tell you how many you got right. You have four tries.');
+    speak('Your call!')
   }
   update();draw(bot,clock)
 }
@@ -917,7 +927,7 @@ function rotate(dir){
 function exitRoom(){
   now(()=>{
     bot.mood='happy';fx.play('solved');
-    speak(bot.mask&2?'那就倒着走！':'出发！')
+    speak(bot.mask&2?'Backwards it is!':'Here I go!')
   });
   wait(1150);now(()=>{speak();bot.walk=true});
   animate(990,t=>bot.y=119-58*t,()=>{bot.walk=false;bot.gone=true});
@@ -926,18 +936,18 @@ function exitRoom(){
 function finish(success){
   phase=success?'won':'lost';bot.win=success;
   const answer=auto?brain.candidates()[0]:world;
-  $('stamp').textContent=success?(auto?'实验成功！':'挑战成功！'):'这次差一点！';
-  $('finishTitle').textContent=describe(answer,' ＋ ');
+  $('stamp').textContent=success?(auto?'Rule solved!':'You solved it!'):'Out of tries!';
+  $('finishTitle').textContent=describe(answer);
   if(list(answer).length>2)$('finishTitle').style.fontSize='clamp(14px,2.75cqw,23px)';
   else $('finishTitle').style.fontSize='';
-  $('finishSub').textContent=success?moves+' 次尝试 · '+format()+' · 小白逃出实验室！':'4 次机会已用完，下一关继续。';
+  $('finishSub').textContent=success?tries(moves)+' · '+format()+' · Pip escaped!':'Try a new puzzle when you’re ready.';
   if(!auto)guess=world;
   $('finish').hidden=false;speak();update()
 }
 function changeObject(k,target){
   const [x,y]=({1:[86,156],4:[279,164],8:[332,118]})[k];
   const on=(k&target)!==0;
-  const words=({1:on?'拿到钥匙！':'放回钥匙。',4:on?'踏板亮了！':'踏板灭了。',8:on?'关灯试试。':'开灯啦！'})[k];
+  const words=({1:on?'Got the key!':'Key returned.',4:on?'Pad on!':'Pad off.',8:on?'Lights off.':'Lights on!'})[k];
   walk(x,y);
   now(()=>{
     bot.dir=k===8?'up':'down';bot.mask^=k;
@@ -962,24 +972,24 @@ function plan(target){
   now(()=>{bot.dir='up';bot.mask&=~2});
   wait(260);
   if(target&2){
-    rotate('down');now(()=>{bot.mask|=2;speak('背过身去…')});wait(530)
-  }else{now(()=>speak('试试看…'));wait(420)}
+    rotate('down');now(()=>{bot.mask|=2;speak('Turning around...')});wait(530)
+  }else{now(()=>speak('Here goes...'));wait(420)}
   now(probe)
 }
 function tryNext(){
   const target=auto?brain.next(bot.mask):guess;
   const count=brain.candidates().length;
-  if(auto&&moves===1&&target===2)log('hypo','换个思路','把钥匙放回去。如果我背对着门，锁会有反应吗？');
+  if(auto&&moves===1&&target===2)log('hypo','New idea','I’ll put the key back. What if I turn my back on the door?');
   else if(auto&&moves&&count>1){
     const n=brain.candidates().filter(h=>(target&h)===h).length;
     let prev=history.at(-1),change=prev.mask^target;
     if(list(change).length===1){
-      const action=({1:target&1?'拿起钥匙':'放回钥匙',2:target&2?'背对门':'转回正面',4:target&4?'点亮踏板':'熄灭踏板',8:target&8?'关灯':'开灯'})[change];
-      log('hypo','对照实验','只改变一件事，'+action+'。看看门锁的反应是否和刚才不同。')
-    }else log('hypo','设计实验','用这组条件测试，'+n+' 种假设预测门会开，另外 '+(count-n)+' 种预测不会。')
+      const action=({1:target&1?'pick up the key':'put the key back',2:target&2?'face away from the door':'face the door',4:target&4?'turn the pad on':'turn the pad off',8:target&8?'turn the lights off':'turn the lights on'})[change];
+      log('hypo','One change','I’ll '+action+' and keep everything else the same.')
+    }else log('hypo','Next test','If the door opens, I can rule out '+theories(count-n)+'. If it stays locked, I can rule out '+n+'.')
   }
-  log('act',(auto&&count===1?'验证结论':'第 '+(moves+1)+' 次尝试'),describe(target)+'。');
-  now(()=>speak(count===1?'最后验证一下！':moves===0&&auto?'先试试钥匙！':'我去试试！'));
+  log('act',auto&&count===1?'Final check':'Try '+(moves+1),describe(target));
+  now(()=>speak(count===1?'One last check!':moves===0&&auto?'Key first!':'Let’s test it!'));
   wait(550);
   plan(target)
 }
@@ -994,32 +1004,32 @@ function probe(){
     brain.observe(mask,isOpen);
     const remaining=brain.candidates().length;
     metric();
-    let outcome=isOpen?'门开了！':'门没开。';
+    const outcome=isOpen?'It opened!':'Still locked';
     if(remaining>1){
-      let result=moves===1?'光拿钥匙不够。':moves===2?'单独背对门也不行。':isOpen?'但可能有多余条件。':'还缺必要条件。';
-      log(isOpen?'watch':'fail',outcome,result+' 排除了 '+(before-remaining)+' 种假设。');
-      speak(isOpen?'真的都需要吗？':moves===1?'钥匙不管用？':'还有别的条件…');
+      const result=moves===1?'The key alone won’t do it.':moves===2?'Turning around alone didn’t work either.':isOpen?'I might have done more than I needed to.':'Something’s missing.';
+      log(isOpen?'watch':'fail',outcome,result+' That rules out '+theories(before-remaining)+'.');
+      speak(isOpen?'Do I need all that?':moves===1?'Wrong key?':'What’s missing?');
       wait(1250);now(()=>{bot.flash=false;bot.mood='';speak()});
       if(isOpen)animate(370,t=>bot.door=1-t);
       now(tryNext)
     }else{
       const solved=brain.candidates()[0];
-      log('win',before===1?'验证成功':isOpen?'门开了！':'只剩一种可能','开门必须满足「'+describe(solved,' ＋ ')+'」。'+(solved===2?'原来门锁在意的是我的朝向！':''));
+      log('win',before===1?'Confirmed':isOpen?'It opened!':'One theory left',solved===2?'All I had to do was turn my back on the door!':'The rule is “'+describe(solved)+'”.');
       if(isOpen)exitRoom();
-      else {speak('我知道了！');wait(1060);now(()=>{bot.flash=false;tryNext()})}
+      else {speak('Got it!');wait(1060);now(()=>{bot.flash=false;tryNext()})}
     }
   }else{
     tried.push(mask);metric();
     if(isOpen){
-      log('win','猜中了！','两个条件全部正确，门开了。');exitRoom()
+      log('win','You got it!','Both conditions match. The door is open!');exitRoom()
     }else{
       const hits=list(mask&world).length;
-      log('fail','猜中 '+hits+' / 2 项',!hits?'这两项都不需要，试一下另外两项吧。':'这两项里只有一项是必要条件。');
-      speak('猜中了 '+hits+' 项！');wait(1040);
+      log('fail',hits+' of 2 correct',!hits?'Neither one is needed. The other two must be the answer.':'Exactly one of these conditions is required.');
+      speak(hits?'One match!':'No matches!');wait(1040);
       now(()=>{
         bot.flash=false;bot.mood='';
-        if(moves===4){log('info','答案揭晓','正确组合是「'+describe(world,' ＋ ')+'」。');finish(false)}
-        else{phase='pick';speak('还剩 '+(4-moves)+' 次！');update()}
+        if(moves===4){log('info','The answer','The correct pair was “'+describe(world)+'”.');finish(false)}
+        else{phase='pick';speak(tries(4-moves)+' left!');update()}
       })
     }
   }
@@ -1050,7 +1060,7 @@ function frame(t){
 function choose(mask){
   if(!auto&&phase!=='pick')return;
   if(auto){
-    if(!mask){tip('至少保留一个开门条件');return}
+    if(!mask){tip('Keep at least one condition.');return}
     rule=mask;
     if(phase==='running'||phase==='pause'){
       const nextPhase=phase;
@@ -1058,7 +1068,7 @@ function choose(mask){
     }else if(phase!=='idle')newRoom();
     else{world=rule;cards()}
   }else{
-    if(list(mask).length>2){tip('先取消一项，再选择新的条件');return}
+    if(list(mask).length>2){tip('Deselect one to swap it out.');return}
     guess=mask;cards()
   }
   fx.play('select')
@@ -1070,8 +1080,8 @@ function mainAction(){
     phase=phase==='running'?'pause':'running';fx.play('tap');update();return
   }
   if(!auto){
-    if(list(guess).length!==2){tip('请先选择两个开门条件');return}
-    if(tried.includes(guess)){tip('这个组合已经试过了，换一个吧');return}
+    if(list(guess).length!==2){tip('Pick two conditions first.');return}
+    if(tried.includes(guess)){tip('You already tried that pair.');return}
   }
   phase='running';fx.play('start');update();tryNext()
 }
@@ -1089,13 +1099,13 @@ function inspect(){
   if(!auto)return;
   const candidates=brain.candidates(),last=history.at(-1);
   $('summary').textContent=last?
-    '上次测试「'+describe(last.mask,' ＋ ')+'」，门'+(last.isOpen?'开了':'没开')+'。与所有实验结果相符的组合还剩 '+candidates.length+' 种。':
-    '每个格子是一种可能的开门规则。实验还没开始，15 种组合都有可能。';
+    'Pip tried “'+describe(last.mask)+'” and the door '+(last.isOpen?'opened':'stayed locked')+'. '+theories(candidates.length)+(candidates.length===1?' fits':' fit')+' all the results so far.':
+    'Each tile shows one possible rule. Before the first test, all 15 are in play.';
   let rows=$('combinations');rows.replaceChildren();
   for(const m of Array.from({length:15},(_,i)=>i+1).sort((a,b)=>list(a).length-list(b).length)){
     const item=document.createElement('div'),active=candidates.includes(m);
     item.className=active?'possible':'excluded';
-    item.title=describe(m)+' · '+(active?'仍有可能':'已排除');
+    item.title=describe(m)+' · '+(active?'Possible':'Ruled out');
     item.setAttribute('aria-label',item.title);
     for(const key of list(m)){
       const pic=document.createElement('canvas');pic.width=pic.height=32;
@@ -1124,7 +1134,7 @@ $('auto').onclick=()=>mode(true);$('manual').onclick=()=>mode(false);
 $('speed').onclick=()=>{speed=speed===4?1:speed*2;$('speed').querySelector('span').textContent=speed+'×';fx.play('tap')};
 $('sound').onclick=()=>{
   audioOn=!audioOn;fx.enable(audioOn);fx.play('select');
-  $('sound').setAttribute('aria-pressed',audioOn);$('sound').title=audioOn?'关闭音效':'打开音效';
+  $('sound').setAttribute('aria-pressed',audioOn);$('sound').title=audioOn?'Mute sound':'Enable sound';
   $('sound').setAttribute('aria-label',$('sound').title);
   $('sound').querySelector('i').innerHTML=svg(audioOn?'sound':'mute')
 };
@@ -1144,13 +1154,13 @@ function hit(e){
 }
 $('scene').addEventListener('pointermove',e=>{
   const k=hit(e);$('scene').style.cursor=k&&(auto||phase==='pick')?'pointer':'default';
-  $('scene').title=k&&(auto||phase==='pick')?'切换条件 · '+names[k]:''
+  $('scene').title=k&&(auto||phase==='pick')?'Toggle · '+names[k]:''
 });
 $('scene').onclick=e=>{
   const bit=hit(e);
   if(bit)toggle(bit);
   else if(['idle','pick'].includes(phase)&&Math.abs((e.offsetX/$('scene').clientWidth)*368-bot.x)<20&&Math.abs((e.offsetY/$('scene').clientHeight)*208-bot.y+20)<26){
-    const lines=['嗨，我叫小白！','我的天线好看吗？','不许偷偷改规则哦！','能帮我开门吗？'];
+    const lines=['Hi, I’m Pip!','Like my antenna?','No sneaky changes!','A little help?'];
     speak(lines[Math.floor(Math.random()*lines.length)]);fx.play('log')
   }
 };

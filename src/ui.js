@@ -26,16 +26,18 @@ document.querySelectorAll('i[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));
 document.querySelectorAll('[data-art]').forEach(e=>Studio.icon(e,e.dataset.art));
 const draw=Studio.init($('scene'));
 const buttons=[...document.querySelectorAll('[data-mask]')];
-const bits=[1,2,4,8], names={1:'手持钥匙',2:'背对大门',4:'点亮踏板',8:'关闭照明'};
+const bits=[1,2,4,8], names={1:'Hold key',2:'Face away',4:'Pad on',8:'Lights off'};
 const list=m=>bits.filter(k=>m&k);
-const describe=(m,sep='、')=>list(m).map(k=>names[k]).join(sep)||'不加任何条件';
+const describe=(m,sep=' + ')=>list(m).map(k=>names[k]).join(sep)||'No conditions';
 const possibilities=[3,5,6,9,10,12];
 const tags={goal:'flag',watch:'glass',hypo:'bulb',act:'flask',fail:'close',win:'check',info:'robot'};
 let auto=true, rule=2, guess=0, world=2, phase='idle', speed=1, audioOn=false, moves=0, ms=0,
     previous=-1, brain, bot, queue=[], tried=[], current=null, clock=0, toastID, lastFrame=0, history=[], pausedByHelp=false;
 const pad2=n=>String(n).padStart(2,'0');
 const format=()=>pad2(Math.floor(ms/60000))+':'+pad2(Math.floor(ms/1000)%60);
-const statusMap={idle:['待机中',''],running:['实验中','go'],pause:['已暂停','wait'],pick:['等你选择','wait'],won:['已通关','go'],lost:['已结束','end']};
+const statusMap={idle:['Ready',''],running:['Running','go'],pause:['Paused','wait'],pick:['Your turn','wait'],won:['Solved','go'],lost:['Game over','end']};
+const tries=n=>n+(n===1?' try':' tries');
+const theories=n=>n+(n===1?' theory':' theories');
 const setText=(el,str)=>{if(el.textContent!==str)el.textContent=str};
 function log(type,title,message){
   let entry=document.createElement('div');entry.className='row '+type;
@@ -55,14 +57,14 @@ function speak(text=''){
 }
 function metric(){
   const n=auto?brain.candidates().length:4-moves, total=auto?15:4;
-  $('metric').textContent=auto?'剩余假设':'剩余机会';
+  $('metric').textContent=auto?'Theories':'Tries left';
   $('inspect').hidden=!auto;
   $('details').tabIndex=auto?0:-1;
   $('details').setAttribute('role',auto?'button':'status');
-  $('details').setAttribute('aria-label',auto?'查看候选假设，剩余 '+n+' 种':'剩余 '+n+' 次机会');
+  $('details').setAttribute('aria-label',auto?'Inspect theories, '+theories(n)+' left':tries(n)+' left');
   $('score').innerHTML=n+' <em>/ '+total+'</em>';
   $('meter').innerHTML=Array.from({length:total},(_,i)=>'<span class="'+(i<n?'lit':'')+'"></span>').join('');
-  $('tries').innerHTML='尝试 <b>'+moves+'</b> 次';
+  $('tries').innerHTML='Tries <b>'+moves+'</b>';
 }
 function cards(){
   const selection=auto?rule:guess;
@@ -71,17 +73,17 @@ function cards(){
     el.setAttribute('aria-pressed',on);el.querySelector('i').innerHTML=on?svg('check'):'';
     el.disabled=!auto&&phase!=='pick';
   }
-  $('hint').textContent=auto?'小白看不到你的选择。多选时，所有条件都要满足。':
-    phase==='lost'||phase==='won'?'本局答案已揭晓。换一关再试试吧！':
-    '选出 2 个开门条件，4 次内找出正确组合。已选 '+list(guess).length+' / 2';
+  $('hint').textContent=auto?'Pip can’t see your choices. The door requires every condition you select.':
+    phase==='lost'||phase==='won'?'The correct pair is highlighted. Ready for another puzzle?':
+    'Find the hidden pair in 4 tries. Selected '+list(guess).length+' / 2';
 }
 function update(){
   $('state').textContent=statusMap[phase][0];$('state').dataset.color=statusMap[phase][1];
-  const [icon,txt]=phase==='running'?['pause','暂停'] :phase==='pause'?['play','继续'] :
-    phase==='won'||phase==='lost'?['reset',auto?'再来一局':'下一关']:auto?['play','开始实验']:['play','试着开门'];
+  const [icon,txt]=phase==='running'?['pause','Pause'] :phase==='pause'?['play','Resume'] :
+    phase==='won'||phase==='lost'?['reset',auto?'Reset':'Next puzzle']:auto?['play','Start']:['play','Try door'];
   $('go').classList.toggle('paused',phase==='running');
   $('go').querySelector('i').innerHTML=svg(icon);$('go').querySelector('span').textContent=txt;
-  $('go').title=txt+'（空格）';
+  $('go').title=txt+' (Space)';
   metric();cards()
 }
 function newRoom({fresh=false,keep=false}={}){
@@ -95,21 +97,21 @@ function newRoom({fresh=false,keep=false}={}){
   bot={x:keep?prev.x:176,y:keep?Math.max(prev.y,114):162,dir:'down',mask:keep?prev.mask:0,walk:false,door:0,flash:false,mood:'',gone:false,win:false};
   $('entries').replaceChildren();
   $('auto').setAttribute('aria-pressed',auto);$('manual').setAttribute('aria-pressed',!auto);
-  $('setting').textContent=auto?'秘密规则':'你的猜测';
+  $('setting').textContent=auto?'Secret rule':'Your guess';
   $('modeIcon').innerHTML=svg(auto?'lock':'game');
-  $('shuffle').querySelector('span').textContent=auto?'随机组合':'换一关';
+  $('shuffle').querySelector('span').textContent=auto?'Shuffle':'New puzzle';
   if(auto){
-    if(keep)log('info','规则变了','旧的实验结果不再可靠。我要重新验证！');
+    if(keep)log('info','Rule change','The door has a new rule. Time to start my tests over!');
     else{
-      log('goal','实验目标','找出开门的必要条件，逃出实验室。');
-      log('watch','观察环境','门锁着。地上有把金钥匙，旁边还有蓝色踏板和电灯开关。');
+      log('goal','Goal','Figure out what opens the door and escape the lab.');
+      log('watch','First look','The door is locked. I see a gold key, a blue pad and a light switch.');
     }
-    log('hypo','提出假设','有锁就得有钥匙吧？我想先拿着它去试试。');
-    speak(keep?'咦，规则变了？':'要怎么开门呢？')
+    log('hypo','First guess','A lock needs a key, right? I’ll try that first.');
+    speak(keep?'New rule?':'How do I get out?')
   }else{
-    log('goal','神秘双重锁','门上有两道机关。请从 4 个条件中选出 2 个，让小白去试。');
-    log('hypo','挑战提示','每次开门后，我会告诉你猜中了几项。根据这个数字排除组合，4 次内就能过关。');
-    speak('这次听你指挥！')
+    log('goal','Double lock','Two conditions open this door. Pick a pair and I’ll test it.');
+    log('hypo','How to play','After each try, I’ll tell you how many you got right. You have four tries.');
+    speak('Your call!')
   }
   update();draw(bot,clock)
 }
@@ -137,7 +139,7 @@ function rotate(dir){
 function exitRoom(){
   now(()=>{
     bot.mood='happy';fx.play('solved');
-    speak(bot.mask&2?'那就倒着走！':'出发！')
+    speak(bot.mask&2?'Backwards it is!':'Here I go!')
   });
   wait(1150);now(()=>{speak();bot.walk=true});
   animate(990,t=>bot.y=119-58*t,()=>{bot.walk=false;bot.gone=true});
@@ -146,18 +148,18 @@ function exitRoom(){
 function finish(success){
   phase=success?'won':'lost';bot.win=success;
   const answer=auto?brain.candidates()[0]:world;
-  $('stamp').textContent=success?(auto?'实验成功！':'挑战成功！'):'这次差一点！';
-  $('finishTitle').textContent=describe(answer,' ＋ ');
+  $('stamp').textContent=success?(auto?'Rule solved!':'You solved it!'):'Out of tries!';
+  $('finishTitle').textContent=describe(answer);
   if(list(answer).length>2)$('finishTitle').style.fontSize='clamp(14px,2.75cqw,23px)';
   else $('finishTitle').style.fontSize='';
-  $('finishSub').textContent=success?moves+' 次尝试 · '+format()+' · 小白逃出实验室！':'4 次机会已用完，下一关继续。';
+  $('finishSub').textContent=success?tries(moves)+' · '+format()+' · Pip escaped!':'Try a new puzzle when you’re ready.';
   if(!auto)guess=world;
   $('finish').hidden=false;speak();update()
 }
 function changeObject(k,target){
   const [x,y]=({1:[86,156],4:[279,164],8:[332,118]})[k];
   const on=(k&target)!==0;
-  const words=({1:on?'拿到钥匙！':'放回钥匙。',4:on?'踏板亮了！':'踏板灭了。',8:on?'关灯试试。':'开灯啦！'})[k];
+  const words=({1:on?'Got the key!':'Key returned.',4:on?'Pad on!':'Pad off.',8:on?'Lights off.':'Lights on!'})[k];
   walk(x,y);
   now(()=>{
     bot.dir=k===8?'up':'down';bot.mask^=k;
@@ -182,24 +184,24 @@ function plan(target){
   now(()=>{bot.dir='up';bot.mask&=~2});
   wait(260);
   if(target&2){
-    rotate('down');now(()=>{bot.mask|=2;speak('背过身去…')});wait(530)
-  }else{now(()=>speak('试试看…'));wait(420)}
+    rotate('down');now(()=>{bot.mask|=2;speak('Turning around...')});wait(530)
+  }else{now(()=>speak('Here goes...'));wait(420)}
   now(probe)
 }
 function tryNext(){
   const target=auto?brain.next(bot.mask):guess;
   const count=brain.candidates().length;
-  if(auto&&moves===1&&target===2)log('hypo','换个思路','把钥匙放回去。如果我背对着门，锁会有反应吗？');
+  if(auto&&moves===1&&target===2)log('hypo','New idea','I’ll put the key back. What if I turn my back on the door?');
   else if(auto&&moves&&count>1){
     const n=brain.candidates().filter(h=>(target&h)===h).length;
     let prev=history.at(-1),change=prev.mask^target;
     if(list(change).length===1){
-      const action=({1:target&1?'拿起钥匙':'放回钥匙',2:target&2?'背对门':'转回正面',4:target&4?'点亮踏板':'熄灭踏板',8:target&8?'关灯':'开灯'})[change];
-      log('hypo','对照实验','只改变一件事，'+action+'。看看门锁的反应是否和刚才不同。')
-    }else log('hypo','设计实验','用这组条件测试，'+n+' 种假设预测门会开，另外 '+(count-n)+' 种预测不会。')
+      const action=({1:target&1?'pick up the key':'put the key back',2:target&2?'face away from the door':'face the door',4:target&4?'turn the pad on':'turn the pad off',8:target&8?'turn the lights off':'turn the lights on'})[change];
+      log('hypo','One change','I’ll '+action+' and keep everything else the same.')
+    }else log('hypo','Next test','If the door opens, I can rule out '+theories(count-n)+'. If it stays locked, I can rule out '+n+'.')
   }
-  log('act',(auto&&count===1?'验证结论':'第 '+(moves+1)+' 次尝试'),describe(target)+'。');
-  now(()=>speak(count===1?'最后验证一下！':moves===0&&auto?'先试试钥匙！':'我去试试！'));
+  log('act',auto&&count===1?'Final check':'Try '+(moves+1),describe(target));
+  now(()=>speak(count===1?'One last check!':moves===0&&auto?'Key first!':'Let’s test it!'));
   wait(550);
   plan(target)
 }
@@ -214,32 +216,32 @@ function probe(){
     brain.observe(mask,isOpen);
     const remaining=brain.candidates().length;
     metric();
-    let outcome=isOpen?'门开了！':'门没开。';
+    const outcome=isOpen?'It opened!':'Still locked';
     if(remaining>1){
-      let result=moves===1?'光拿钥匙不够。':moves===2?'单独背对门也不行。':isOpen?'但可能有多余条件。':'还缺必要条件。';
-      log(isOpen?'watch':'fail',outcome,result+' 排除了 '+(before-remaining)+' 种假设。');
-      speak(isOpen?'真的都需要吗？':moves===1?'钥匙不管用？':'还有别的条件…');
+      const result=moves===1?'The key alone won’t do it.':moves===2?'Turning around alone didn’t work either.':isOpen?'I might have done more than I needed to.':'Something’s missing.';
+      log(isOpen?'watch':'fail',outcome,result+' That rules out '+theories(before-remaining)+'.');
+      speak(isOpen?'Do I need all that?':moves===1?'Wrong key?':'What’s missing?');
       wait(1250);now(()=>{bot.flash=false;bot.mood='';speak()});
       if(isOpen)animate(370,t=>bot.door=1-t);
       now(tryNext)
     }else{
       const solved=brain.candidates()[0];
-      log('win',before===1?'验证成功':isOpen?'门开了！':'只剩一种可能','开门必须满足「'+describe(solved,' ＋ ')+'」。'+(solved===2?'原来门锁在意的是我的朝向！':''));
+      log('win',before===1?'Confirmed':isOpen?'It opened!':'One theory left',solved===2?'All I had to do was turn my back on the door!':'The rule is “'+describe(solved)+'”.');
       if(isOpen)exitRoom();
-      else {speak('我知道了！');wait(1060);now(()=>{bot.flash=false;tryNext()})}
+      else {speak('Got it!');wait(1060);now(()=>{bot.flash=false;tryNext()})}
     }
   }else{
     tried.push(mask);metric();
     if(isOpen){
-      log('win','猜中了！','两个条件全部正确，门开了。');exitRoom()
+      log('win','You got it!','Both conditions match. The door is open!');exitRoom()
     }else{
       const hits=list(mask&world).length;
-      log('fail','猜中 '+hits+' / 2 项',!hits?'这两项都不需要，试一下另外两项吧。':'这两项里只有一项是必要条件。');
-      speak('猜中了 '+hits+' 项！');wait(1040);
+      log('fail',hits+' of 2 correct',!hits?'Neither one is needed. The other two must be the answer.':'Exactly one of these conditions is required.');
+      speak(hits?'One match!':'No matches!');wait(1040);
       now(()=>{
         bot.flash=false;bot.mood='';
-        if(moves===4){log('info','答案揭晓','正确组合是「'+describe(world,' ＋ ')+'」。');finish(false)}
-        else{phase='pick';speak('还剩 '+(4-moves)+' 次！');update()}
+        if(moves===4){log('info','The answer','The correct pair was “'+describe(world)+'”.');finish(false)}
+        else{phase='pick';speak(tries(4-moves)+' left!');update()}
       })
     }
   }
@@ -270,7 +272,7 @@ function frame(t){
 function choose(mask){
   if(!auto&&phase!=='pick')return;
   if(auto){
-    if(!mask){tip('至少保留一个开门条件');return}
+    if(!mask){tip('Keep at least one condition.');return}
     rule=mask;
     if(phase==='running'||phase==='pause'){
       const nextPhase=phase;
@@ -278,7 +280,7 @@ function choose(mask){
     }else if(phase!=='idle')newRoom();
     else{world=rule;cards()}
   }else{
-    if(list(mask).length>2){tip('先取消一项，再选择新的条件');return}
+    if(list(mask).length>2){tip('Deselect one to swap it out.');return}
     guess=mask;cards()
   }
   fx.play('select')
@@ -290,8 +292,8 @@ function mainAction(){
     phase=phase==='running'?'pause':'running';fx.play('tap');update();return
   }
   if(!auto){
-    if(list(guess).length!==2){tip('请先选择两个开门条件');return}
-    if(tried.includes(guess)){tip('这个组合已经试过了，换一个吧');return}
+    if(list(guess).length!==2){tip('Pick two conditions first.');return}
+    if(tried.includes(guess)){tip('You already tried that pair.');return}
   }
   phase='running';fx.play('start');update();tryNext()
 }
@@ -309,13 +311,13 @@ function inspect(){
   if(!auto)return;
   const candidates=brain.candidates(),last=history.at(-1);
   $('summary').textContent=last?
-    '上次测试「'+describe(last.mask,' ＋ ')+'」，门'+(last.isOpen?'开了':'没开')+'。与所有实验结果相符的组合还剩 '+candidates.length+' 种。':
-    '每个格子是一种可能的开门规则。实验还没开始，15 种组合都有可能。';
+    'Pip tried “'+describe(last.mask)+'” and the door '+(last.isOpen?'opened':'stayed locked')+'. '+theories(candidates.length)+(candidates.length===1?' fits':' fit')+' all the results so far.':
+    'Each tile shows one possible rule. Before the first test, all 15 are in play.';
   let rows=$('combinations');rows.replaceChildren();
   for(const m of Array.from({length:15},(_,i)=>i+1).sort((a,b)=>list(a).length-list(b).length)){
     const item=document.createElement('div'),active=candidates.includes(m);
     item.className=active?'possible':'excluded';
-    item.title=describe(m)+' · '+(active?'仍有可能':'已排除');
+    item.title=describe(m)+' · '+(active?'Possible':'Ruled out');
     item.setAttribute('aria-label',item.title);
     for(const key of list(m)){
       const pic=document.createElement('canvas');pic.width=pic.height=32;
@@ -344,7 +346,7 @@ $('auto').onclick=()=>mode(true);$('manual').onclick=()=>mode(false);
 $('speed').onclick=()=>{speed=speed===4?1:speed*2;$('speed').querySelector('span').textContent=speed+'×';fx.play('tap')};
 $('sound').onclick=()=>{
   audioOn=!audioOn;fx.enable(audioOn);fx.play('select');
-  $('sound').setAttribute('aria-pressed',audioOn);$('sound').title=audioOn?'关闭音效':'打开音效';
+  $('sound').setAttribute('aria-pressed',audioOn);$('sound').title=audioOn?'Mute sound':'Enable sound';
   $('sound').setAttribute('aria-label',$('sound').title);
   $('sound').querySelector('i').innerHTML=svg(audioOn?'sound':'mute')
 };
@@ -364,13 +366,13 @@ function hit(e){
 }
 $('scene').addEventListener('pointermove',e=>{
   const k=hit(e);$('scene').style.cursor=k&&(auto||phase==='pick')?'pointer':'default';
-  $('scene').title=k&&(auto||phase==='pick')?'切换条件 · '+names[k]:''
+  $('scene').title=k&&(auto||phase==='pick')?'Toggle · '+names[k]:''
 });
 $('scene').onclick=e=>{
   const bit=hit(e);
   if(bit)toggle(bit);
   else if(['idle','pick'].includes(phase)&&Math.abs((e.offsetX/$('scene').clientWidth)*368-bot.x)<20&&Math.abs((e.offsetY/$('scene').clientHeight)*208-bot.y+20)<26){
-    const lines=['嗨，我叫小白！','我的天线好看吗？','不许偷偷改规则哦！','能帮我开门吗？'];
+    const lines=['Hi, I’m Pip!','Like my antenna?','No sneaky changes!','A little help?'];
     speak(lines[Math.floor(Math.random()*lines.length)]);fx.play('log')
   }
 };

@@ -1,4 +1,4 @@
-/* Little Scientist · original sprites and tile art, drawn on a 368 × 208 grid. */
+/* Exit Hypothesis · original sprites and tile art, drawn on a 368 × 208 grid. */
 const Studio = (() => {
   const W=368,H=208, ink='#23344a', deep='#16283b', metal='#587185', white='#fff9e3',
     sun='#ffca39', gold='#db7c22', aqua='#57edcd', mint='#8bffdc';

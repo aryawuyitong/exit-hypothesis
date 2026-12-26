@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>小小科学家 · Little Scientist</title>
+<title>Exit Hypothesis</title>
 <style>
 /*STYLE*/
 </style>
@@ -11,24 +11,24 @@
 <body>
 <main>
   <header>
-    <div class="brand"><canvas width="36" height="36" data-art="logo"></canvas>
-      <div><h1>小小科学家</h1><span>LITTLE SCIENTIST</span></div>
+    <div class="brand"><canvas width="36" height="36" data-art="logo" aria-hidden="true"></canvas>
+      <div><h1>Exit Hypothesis</h1><span>LOGIC LAB</span></div>
     </div>
-    <nav aria-label="游戏模式">
-      <button id="auto" aria-pressed="true"><i data-i="robot"></i>观察实验</button>
-      <button id="manual" aria-pressed="false"><i data-i="game"></i>我来挑战</button>
+    <nav aria-label="Game mode">
+      <button id="auto" aria-pressed="true"><i data-i="robot"></i>Watch Pip</button>
+      <button id="manual" aria-pressed="false"><i data-i="game"></i>Play</button>
     </nav>
     <div class="tools">
-      <button id="sound" class="tool" aria-pressed="false" title="打开音效" aria-label="打开音效"><i data-i="mute"></i></button>
-      <button id="help" class="tool" aria-label="玩法说明"><i data-i="help"></i><span>玩法说明</span></button>
+      <button id="sound" class="tool" aria-pressed="false" title="Enable sound" aria-label="Enable sound"><i data-i="mute"></i></button>
+      <button id="help" class="tool" aria-label="How to play" aria-haspopup="dialog" aria-controls="info"><i data-i="help"></i><span>How to play</span></button>
     </div>
   </header>
   <div class="workspace">
-    <section class="stage panel">
+    <section class="stage panel" aria-label="Lab">
       <div id="room">
-        <canvas id="scene" width="368" height="208" aria-label="实验室里有一把钥匙、蓝色踏板、灯的开关，以及一扇上锁的门。"></canvas>
-        <div id="bubble">要怎么开门呢？</div>
-        <div class="finish" id="finish" hidden>
+        <canvas id="scene" width="368" height="208" role="img" aria-label="Pip is in a lab with a key, a blue floor pad, a light switch and a locked exit."></canvas>
+        <div id="bubble">How do I get out?</div>
+        <div class="finish" id="finish" role="status" hidden>
           <div class="stamp" id="stamp"></div>
           <strong id="finishTitle"></strong>
           <div id="finishSub"></div>
@@ -36,56 +36,56 @@
       </div>
       <div class="bar">
         <div class="readouts">
-          <div class="readout"><i data-i="clock"></i><span id="elapsed">00:00</span></div>
-          <div class="readout"><span id="tries">尝试 <b>0</b> 次</span></div>
+          <div class="readout"><i data-i="clock"></i><span id="elapsed" role="timer" aria-label="Elapsed time">00:00</span></div>
+          <div class="readout"><span id="tries">Tries <b>0</b></span></div>
         </div>
         <div class="controls">
-          <button id="speed" class="soft" aria-label="切换速度" title="切换速度"><i data-i="fast"></i><span>1×</span></button>
-          <button id="reset" class="soft" aria-label="重新开始" title="重新开始 (R)"><i data-i="reset"></i></button>
-          <button id="go"><i data-i="play"></i><span>开始实验</span></button>
+          <button id="speed" class="soft" title="Change speed"><i data-i="fast"></i><b class="sr-only">Change speed, currently </b><span>1×</span></button>
+          <button id="reset" class="soft" aria-label="Reset" title="Reset (R)" aria-keyshortcuts="R"><i data-i="reset"></i></button>
+          <button id="go" aria-keyshortcuts="Space"><i data-i="play"></i><span>Start</span></button>
         </div>
       </div>
     </section>
-    <aside class="journal panel">
-      <div class="journal-head"><canvas data-art="book" width="32" height="32"></canvas><h2>实验日志</h2><span id="state" class="state">待机中</span></div>
-      <div class="scroll-area"><div id="entries" role="log" aria-live="polite" aria-label="实验记录" tabindex="0"></div></div>
-      <div class="measure" id="details" role="button" tabindex="0" aria-label="查看候选假设">
-        <div><i data-i="scope"></i><span id="metric">剩余假设</span><span id="inspect">查看推理 <span aria-hidden="true">›</span></span><strong id="score">15 <em>/ 15</em></strong></div>
+    <aside class="journal panel" aria-labelledby="journal-title">
+      <div class="journal-head"><canvas data-art="book" width="32" height="32" aria-hidden="true"></canvas><h2 id="journal-title">Lab notes</h2><span id="state" class="state">Ready</span></div>
+      <div class="scroll-area"><div id="entries" role="log" aria-live="polite" aria-label="Experiment log" tabindex="0"></div></div>
+      <div class="measure" id="details" role="button" tabindex="0" aria-label="View possible theories">
+        <div><i data-i="scope"></i><span id="metric">Theories</span><span id="inspect">View all <span aria-hidden="true">›</span></span><strong id="score">15 <em>/ 15</em></strong></div>
         <div id="meter" aria-hidden="true"></div>
       </div>
     </aside>
-    <section class="switches panel">
+    <section class="switches panel" aria-labelledby="setting">
       <div class="legend">
-        <h2><i id="modeIcon" data-i="lock"></i><span id="setting">秘密规则</span></h2>
-        <p id="hint">小机器人看不到你的选择。多选时，所有条件都要满足。</p>
-        <button id="shuffle"><i data-i="dice"></i><span>随机组合</span></button>
+        <h2><i id="modeIcon" data-i="lock"></i><span id="setting">Secret rule</span></h2>
+        <p id="hint">Pip can't see your choices. The door requires every condition you select.</p>
+        <button id="shuffle"><i data-i="dice"></i><span>Shuffle</span></button>
       </div>
-      <div class="cards" aria-label="选择开门条件">
-        <button data-mask="2" aria-pressed="true"><canvas data-art="back" width="32" height="32"></canvas>背对大门<i></i></button>
-        <button data-mask="1" aria-pressed="false"><canvas data-art="key" width="32" height="32"></canvas>手持钥匙<i></i></button>
-        <button data-mask="4" aria-pressed="false"><canvas data-art="pad" width="32" height="32"></canvas>点亮踏板<i></i></button>
-        <button data-mask="8" aria-pressed="false"><canvas data-art="bulb" width="32" height="32"></canvas>关闭照明<i></i></button>
+      <div class="cards" role="group" aria-label="Door conditions" aria-describedby="hint">
+        <button data-mask="2" aria-pressed="true" aria-keyshortcuts="1" title="Face away from the door (1)"><canvas data-art="back" width="32" height="32" aria-hidden="true"></canvas>Face away<i></i></button>
+        <button data-mask="1" aria-pressed="false" aria-keyshortcuts="2" title="Hold the key (2)"><canvas data-art="key" width="32" height="32" aria-hidden="true"></canvas>Hold key<i></i></button>
+        <button data-mask="4" aria-pressed="false" aria-keyshortcuts="3" title="Light up the floor pad (3)"><canvas data-art="pad" width="32" height="32" aria-hidden="true"></canvas>Pad on<i></i></button>
+        <button data-mask="8" aria-pressed="false" aria-keyshortcuts="4" title="Turn off the lights (4)"><canvas data-art="bulb" width="32" height="32" aria-hidden="true"></canvas>Lights off<i></i></button>
       </div>
     </section>
   </div>
 </main>
 <div id="toast" role="status" hidden></div>
-<dialog id="beliefs">
-  <div class="dialog-head"><h2>小白的假设</h2><button id="closeBeliefs" aria-label="关闭"><i data-i="close"></i></button></div>
+<dialog id="beliefs" aria-labelledby="beliefs-title" aria-describedby="summary">
+  <div class="dialog-head"><h2 id="beliefs-title">Pip's theories</h2><button id="closeBeliefs" aria-label="Close"><i data-i="close"></i></button></div>
   <p id="summary"></p>
   <div id="combinations"></div>
-  <div class="belief-key"><span>仍有可能</span><span>已排除</span></div>
+  <div class="belief-key"><span>Possible</span><span>Ruled out</span></div>
 </dialog>
-<dialog id="info">
-  <div class="dialog-head"><h2>怎么玩？</h2><button aria-label="关闭" id="closeHelp"><i data-i="close"></i></button></div>
-  <h3><i data-i="robot"></i>观察实验</h3>
-  <p>给门设下秘密规则，再点「开始实验」。比如选「背对大门」，看看小白会不会想到倒着走。你也可以在实验中途换规则，小白会保留当前位置，重新推理。</p>
-  <h3><i data-i="game"></i>我来挑战</h3>
-  <p>这次由实验室藏起两个必要条件。选两项，点「试着开门」。日志会告诉你猜对了几项，你有 4 次机会。点击场景里的钥匙、踏板、开关或大门也能选择条件。</p>
-  <h3><i data-i="scope"></i>小白是怎么想的？</h3>
-  <p>4 个条件能组成 15 种非空组合。小白先分别测试钥匙和朝向，再优先选择能把剩余假设分得最均匀的实验。即使门开了，它也会排查多余条件，直到只剩一种解释。</p>
-  <p class="small">离线推理 · 日志由实际动作和观测生成，无需联网。踏板每踩一次就切换亮灭，朝向只在门口检测。</p>
-  <div class="keytips"><kbd>空格</kbd> 操作主按钮 <kbd>R</kbd> 重来 <kbd>1–4</kbd> 选择条件</div>
+<dialog id="info" aria-labelledby="help-title">
+  <div class="dialog-head"><h2 id="help-title">How to play</h2><button aria-label="Close" id="closeHelp"><i data-i="close"></i></button></div>
+  <h3><i data-i="robot"></i>Watch Pip</h3>
+  <p>Choose a secret rule and press <strong>Start</strong>. Try <strong>Face away</strong> on its own. Will Pip think to walk out backwards? If you change the rule mid-run, Pip stays put and starts a fresh investigation.</p>
+  <h3><i data-i="game"></i>Play</h3>
+  <p>Two hidden conditions unlock the door. Pick two and press <strong>Try door</strong>. Check the lab notes to see how many you got right. You have four tries.</p>
+  <p class="small">Use the cards or click the door, key, pad or light switch in the lab. Each step on the pad toggles it. Pip's direction only matters at the door.</p>
+  <h3><i data-i="scope"></i>How does Pip figure it out?</h3>
+  <p>Four conditions give 15 possible rules. Pip tries the key first, then facing away if needed. Next, Pip looks for tests that split the remaining theories as evenly as possible. Even after the door opens, Pip keeps testing until only one rule fits.</p>
+  <div class="keytips"><span><kbd>Space</kbd> Main action</span><span><kbd>R</kbd> Reset</span><span><kbd>1–4</kbd> Toggle conditions</span></div>
 </dialog>
 <script>
 'use strict';
