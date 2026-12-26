@@ -4,13 +4,13 @@
 
 Pip is a tiny robot trapped in a lab. A golden key lies in plain sight, but the lock might care more about which way Pip is facing. Pick a secret rule and watch Pip test it, or solve the puzzle yourself in four tries.
 
-**[Download the English game](https://github.com/aryawuyitong/exit-hypothesis/archive/refs/heads/main.zip)** · [How to play](#how-to-play) · [How Pip reasons](#how-pip-reasons)
+**[Download the game](https://github.com/aryawuyitong/exit-hypothesis/archive/refs/heads/main.zip)** · [How to play](#how-to-play) · [How Pip reasons](#how-pip-reasons)
 
 ![Pip asks “How do I get out?”, tries the key and discovers the trick to the door.](docs/exit-hypothesis-en-9953c3612f.gif)
 
 ## How to play
 
-Extract the ZIP and open [index.html](index.html) in your browser. The game runs offline. All dialogue, controls and lab notes are in English.
+Extract the ZIP and open [index.html](index.html) in your browser. The game runs offline.
 
 - **Watch Pip** — Pick one or more conditions and press **Start**. The door requires every condition you selected. Open **Theories** to see which rules still fit the evidence. Changing the rule mid-run clears Pip’s observations.
 - **Play** — The lab secretly picks two conditions. Select a pair and press **Try door**. The log reports how many you got right. If neither matched, try the other two.
